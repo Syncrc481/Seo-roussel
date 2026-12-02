@@ -4,7 +4,7 @@
 
 J'ai inspecté les six pages du projet local (`/`, `/bouquets`, `/ateliers`, `/livraison`, `/contact`, `/mentions-legales`), leurs fichiers HTML, les images, les liens, `../robots.txt`, l'absence de `sitemap.xml` et le HTML du catalogue reçu sans exécuter JavaScript. Le contrôle initial a été conservé dans le commit `6e5cb35`, avant toute correction. Les six URL locales répondaient en HTTP 200. Les lignes mentionnées dans les preuves initiales correspondent à ce commit ; elles peuvent avoir changé ensuite.
 
-Les vérifications ci-dessous portent sur `http://localhost:8080` et sur les fichiers du projet. Elles ne prouvent pas qu'une version publique a été mise à jour ni qu'un moteur de recherche a exploré ou indexé le site. Les scores Lighthouse de départ proviennent des cinq rapports HTML existants ; aucun score après correction n'est présenté.
+Les vérifications ci-dessous portent sur le site local et sur les fichiers du projet. Elles ne prouvent pas qu'une version publique a été mise à jour ni qu'un moteur de recherche a exploré ou indexé le site. Les scores Lighthouse avant et après correction proviennent des rapports HTML enregistrés dans `audit/`.
 
 ## Problèmes observés et corrections
 
@@ -128,16 +128,18 @@ Les vérifications ci-dessous portent sur `http://localhost:8080` et sur les fic
 - **Vérification :** les six pages locales répondent en HTTP 200 ; chacune sert exactement une adresse canonique, identique à son entrée du sitemap.
 - **Commit :** `c418c85`.
 
-## Rapports Lighthouse de départ
+## Mesure Lighthouse avant et après corrections
 
-J'ai lu les données intégrées aux cinq rapports HTML présents dans `audit/`. Ils datent du 2 décembre 2026 et utilisent le format **ordinateur**, la méthode de limitation **simulée**, avec les catégories Performance, Accessibilité et SEO. Les valeurs ci-dessous sont celles de ces rapports, **avant les corrections**.
+J'ai lu les données intégrées aux cinq rapports `audit_debut_*.html` et aux cinq rapports `audit_fin_*.html` fournis dans `audit/`. Ils datent tous du 2 décembre 2026 et utilisent Lighthouse **13.5.0**, le format **ordinateur**, la limitation **simulée** et les catégories Performance, Accessibilité et SEO. Les premiers rapports ont été lancés sur `10.111.88.136:8080`, les derniers sur `127.0.0.1:8080` : les chemins des pages correspondent, mais l'hôte local diffère.
 
-| Page | Rapport | Performance | Accessibilité | SEO |
-|---|---|---:|---:|---:|
-| Accueil | `audit_debut_accueil.html` | 79 | 91 | 61 |
-| Ateliers | `audit_debut_atelier.html` | 100 | 100 | 66 |
-| Bouquets | `audit_debut_bouquets.html` | 76 | 98 | 66 |
-| Contact | `audit_debut_contact.html` | 100 | 100 | 66 |
-| Livraison | `audit_debut_livraison.html` | 100 | 98 | 66 |
+| Page | Performance avant → après | Accessibilité avant → après | SEO avant → après |
+|---|---:|---:|---:|
+| Accueil | 79 → 80 | 91 → 100 | 61 → 100 |
+| Ateliers | 100 → 100 | 100 → 100 | 66 → 100 |
+| Bouquets | 76 → 78 | 98 → 100 | 66 → 100 |
+| Contact | 100 → 100 | 100 → 100 | 66 → 100 |
+| Livraison | 100 → 100 | 98 → 100 | 66 → 100 |
 
-Aucun rapport de départ pour les mentions légales n'a été constaté. Aucun nouveau rapport Lighthouse n'a été produit après les corrections ; l'évolution des scores n'est donc pas mesurée.
+Dans les rapports de départ, Lighthouse signalait `is-crawlable` comme non validé sur les cinq pages et `image-alt` comme non validé sur l'accueil. Ces deux contrôles sont validés dans les rapports finaux ; aucun contrôle de la catégorie SEO n'y est non validé. Ce constat porte sur ces mesures locales et ne prouve pas une indexation par Google. Les petites différences de Performance ne permettent pas, à elles seules, d'attribuer un gain précis aux corrections, car la mesure et l'hôte local peuvent varier.
+
+Il n'y a ni rapport de départ ni rapport final pour `/mentions-legales` dans `audit/` : aucune comparaison Lighthouse n'est possible pour cette sixième page. L'aperçu Facebook sur le domaine public fictif reste également impossible à tester.
