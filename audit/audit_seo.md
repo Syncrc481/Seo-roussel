@@ -6,6 +6,40 @@ J'ai inspecté les six pages du projet local (`/`, `/bouquets`, `/ateliers`, `/l
 
 Les vérifications ci-dessous portent sur le site local et sur les fichiers du projet. Elles ne prouvent pas qu'une version publique a été mise à jour ni qu'un moteur de recherche a exploré ou indexé le site. Les scores Lighthouse avant et après correction proviennent des rapports HTML enregistrés dans `audit/`.
 
+## Requêtes visées
+
+Ces cinq requêtes sont proposées à partir du message de Madame Roussel et du contenu des pages. Elles ne constituent ni un relevé de volume de recherche ni une preuve de position sur Google.
+
+| Requête visée | Intention du client | Page ciblée | Base vérifiée |
+|---|---|---|---|
+| `fleuriste Blois` | Trouver un fleuriste local | `/` | Madame Roussel cite cette recherche ; l'accueil présente la boutique à Blois. |
+| `Fleurs Roussel` | Retrouver la boutique par son nom | `/` | Madame Roussel indique que son site n'apparaît pas pour son nom. |
+| `bouquets de fleurs Blois` | Voir des bouquets avant de commander | `/bouquets` | La page présente les 12 bouquets de la boutique. |
+| `livraison de fleurs à Blois` | Vérifier les zones, tarifs et délais | `/livraison` | Cette recherche est citée dans le message de la cliente ; la page détaille le service. |
+| `atelier de composition florale Blois` | Trouver un atelier et ses modalités | `/ateliers` | Madame Roussel veut remplir ses ateliers ; la page indique le lieu, le prix et la réservation. |
+
+## Priorités des constats
+
+Classement retenu pour traiter d'abord les obstacles à l'exploration et au contenu principal, puis les informations utiles aux recherches et aux clients, puis les améliorations complémentaires. Les numéros renvoient aux preuves, corrections et vérifications détaillées plus bas.
+
+| Priorité | Constat | Preuve initiale résumée |
+|---|---|---|
+| P1 | 1. Exploration bloquée | `robots.txt` contenait `Disallow: /`. |
+| P1 | 2. Accueil exclu de l'indexation | `index.html` contenait `noindex, nofollow`. |
+| P1 | 10. Catalogue absent sans JavaScript | La liste des bouquets était vide dans le HTML initial. |
+| P2 | 3. Adresse canonique de préproduction | L'accueil déclarait `preprod.fleurs-roussel.fr`. |
+| P2 | 4. Titres génériques | Trois pages avaient le même `<title>`. |
+| P2 | 5. Descriptions identiques | Les six pages avaient la même description. |
+| P2 | 6. Titres visibles mal hiérarchisés | Plusieurs `<h1>` et sous-titres `<h4>` sur Livraison. |
+| P2 | 7. Image d'accueil sans texte alternatif | `images/accueil.jpg` n'avait pas d'attribut `alt`. |
+| P2 | 8. Fiches des bouquets incomplètes | Douze descriptions et douze textes d'image vides. |
+| P2 | 11. Téléphone contradictoire | Deux numéros sur la page Contact. |
+| P2 | 13. Sitemap absent | `GET /sitemap.xml` répondait en HTTP 404. |
+| P2 | 14. Partage Facebook incomplet | Aucune balise Open Graph dans l'accueil. |
+| P2 | 15. Adresse canonique absente | Aucune des six pages ne déclarait une adresse canonique après retrait de la préproduction. |
+| P3 | 9. Liens peu explicites | « en savoir plus » et « cliquez ici » dans le contenu. |
+| P3 | 12. Données structurées absentes | Aucun bloc `application/ld+json` dans les six pages. |
+
 ## Problèmes observés et corrections
 
 ### 1. Exploration bloquée par `../robots.txt` : corrigé
