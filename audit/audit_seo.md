@@ -4,7 +4,7 @@
 
 J'ai inspecté les six pages du projet local (`/`, `/bouquets`, `/ateliers`, `/livraison`, `/contact`, `/mentions-legales`), leurs fichiers HTML, les images, les liens, `../robots.txt`, l'absence de `sitemap.xml` et le HTML du catalogue reçu sans exécuter JavaScript. Le contrôle initial a été conservé dans le commit `6e5cb35`, avant toute correction. Les six URL locales répondaient en HTTP 200. Les lignes mentionnées dans les preuves initiales correspondent à ce commit ; elles peuvent avoir changé ensuite.
 
-Les vérifications ci-dessous portent sur `http://localhost:8080` et sur les fichiers du projet. Elles ne prouvent pas qu'une version publique a été mise à jour ni qu'un moteur de recherche a exploré ou indexé le site. Aucun nouveau score Lighthouse n'est présenté ici.
+Les vérifications ci-dessous portent sur `http://localhost:8080` et sur les fichiers du projet. Elles ne prouvent pas qu'une version publique a été mise à jour ni qu'un moteur de recherche a exploré ou indexé le site. Les scores Lighthouse de départ proviennent des cinq rapports HTML existants ; aucun score après correction n'est présenté.
 
 ## Problèmes observés et corrections
 
@@ -24,13 +24,13 @@ Les vérifications ci-dessous portent sur `http://localhost:8080` et sur les fic
 - **Vérification :** l'accueil répond en HTTP 200 et le HTML servi ne contient plus `noindex`.
 - **Commit :** `9cdbb7b`.
 
-### 3. Adresse canonique de préproduction sur l'accueil — corrigé sans inventer d'URL
+### 3. Adresse canonique de préproduction sur l'accueil — corrigé
 
 - **Preuve avant correction :** `index.html:9` déclarait `https://preprod.fleurs-roussel.fr/` comme URL canonique.
 - **Effet :** cette adresse de préproduction était présentée comme la version de référence de l'accueil.
-- **Ce que j'ai fait :** j'ai retiré cette balise. Je n'ai pas ajouté d'autre adresse canonique sans avoir vérifié l'adresse publique à utiliser.
+- **Ce que j'ai fait :** j'ai d'abord retiré cette balise. Après confirmation par l'utilisateur que `fleurs-roussel.fr` est le domaine fictif du TP, j'ai ajouté une adresse canonique cohérente avec le sitemap (voir point 15).
 - **Vérification :** le HTML servi de l'accueil ne contient plus `preprod.fleurs-roussel.fr`.
-- **Commit :** `9cdbb7b`.
+- **Commits :** `9cdbb7b`, puis `c418c85`.
 
 ### 4. Titres de navigateur génériques ou identiques — corrigé
 
@@ -105,20 +105,39 @@ Les vérifications ci-dessous portent sur `http://localhost:8080` et sur les fic
 - **Vérification :** l'accueil répond en HTTP 200 et sert un JSON valide avec ces valeurs. Son exploitation par Google n'a pas été vérifiée.
 - **Commit :** `1b508db`.
 
-## Points encore ouverts
-
-### 13. `sitemap.xml` absent
+### 13. Sitemap absent — corrigé pour le TP
 
 - **Preuve initiale :** aucun `sitemap.xml` à la racine et `GET /sitemap.xml` répondait en HTTP 404.
-- **Contrôle complémentaire :** `../README.md` désigne `fleurs-roussel.fr` comme site vitrine. Depuis cet environnement, une requête vers `https://fleurs-roussel.fr/` a échoué avec « Hôte inconnu ». Les six URL publiques finales n'ont donc pas été vérifiées.
-- **État :** non corrigé. Je n'ai pas créé de sitemap avec des adresses publiques supposées.
+- **Adresse utilisée :** `../README.md` désigne `fleurs-roussel.fr` ; l'utilisateur a confirmé que ce domaine est fictif et prévu pour le TP. Une requête HTTPS vers ce domaine échoue depuis cet environnement avec « Hôte inconnu ».
+- **Ce que j'ai fait :** j'ai créé `../sitemap.xml` avec les six URL du TP et ajouté sa référence dans `../robots.txt`. Les URL sont absolues, conformément aux [consignes de Google](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+- **Vérification :** le XML est valide ; les six chemins, `/sitemap.xml` et `/robots.txt` répondent en HTTP 200 sur le site local. Les URL du domaine fictif ne peuvent pas être testées publiquement.
+- **Commit :** `202de26`.
 
-### 14. Aperçu du partage Facebook sans image ni description
+### 14. Aperçu du partage Facebook sans image ni description — corrigé dans le code
 
 - **Source du signalement :** dans son message joint au brief, Madame Roussel indique que le partage du site sur Facebook n'affiche ni image ni texte.
-- **Constat dans le code :** les six pages ne contiennent aucune balise `og:title`, `og:description`, `og:image` ou `og:url`.
-- **État :** non corrigé. La [documentation de Meta](https://developers.facebook.com/docs/sharing/webmasters) demande une URL d'image accessible pour `og:image` et une URL de page de référence pour `og:url`. L'adresse publique ne répond pas depuis cet environnement, et aucun aperçu Facebook réel n'a pu être contrôlé.
+- **Preuve avant correction :** l'accueil ne contenait aucune balise `og:title`, `og:description`, `og:image` ou `og:url`.
+- **Ce que j'ai fait :** j'ai ajouté les informations de partage de l'accueil avec l'adresse fictive confirmée, une description issue du contenu et l'image `images/accueil.jpg` déjà présente. Ces champs suivent la [documentation de Meta](https://developers.facebook.com/docs/sharing/webmasters).
+- **Vérification :** l'accueil sert neuf balises Open Graph et l'image répond en HTTP 200 sur le site local. Aucun aperçu Facebook réel ne peut être vérifié avec un domaine fictif.
+- **Commit :** `0760db7`.
 
-## Rapports Lighthouse existants
+### 15. Adresse canonique absente des pages après retrait de la préproduction — corrigé pour le TP
 
-Le dossier `audit/` du projet contient cinq rapports HTML de départ, pour l'accueil, les ateliers, les bouquets, le contact et la livraison. Aucun rapport de départ pour les mentions légales n'a été constaté. Ce document ne reprend aucun score Lighthouse non vérifié et ne prétend pas mesurer l'effet des corrections sur ces scores.
+- **Preuve avant correction :** après le retrait de l'adresse de préproduction de l'accueil, aucune des six pages ne déclarait d'adresse canonique.
+- **Ce que j'ai fait :** j'ai ajouté aux six pages une adresse canonique sur le domaine fictif confirmé, avec les mêmes chemins que dans le sitemap.
+- **Vérification :** les six pages locales répondent en HTTP 200 ; chacune sert exactement une adresse canonique, identique à son entrée du sitemap.
+- **Commit :** `c418c85`.
+
+## Rapports Lighthouse de départ
+
+J'ai lu les données intégrées aux cinq rapports HTML présents dans `audit/`. Ils datent du 2 décembre 2026 et utilisent le format **ordinateur**, la méthode de limitation **simulée**, avec les catégories Performance, Accessibilité et SEO. Les valeurs ci-dessous sont celles de ces rapports, **avant les corrections**.
+
+| Page | Rapport | Performance | Accessibilité | SEO |
+|---|---|---:|---:|---:|
+| Accueil | `audit_debut_accueil.html` | 79 | 91 | 61 |
+| Ateliers | `audit_debut_atelier.html` | 100 | 100 | 66 |
+| Bouquets | `audit_debut_bouquets.html` | 76 | 98 | 66 |
+| Contact | `audit_debut_contact.html` | 100 | 100 | 66 |
+| Livraison | `audit_debut_livraison.html` | 100 | 98 | 66 |
+
+Aucun rapport de départ pour les mentions légales n'a été constaté. Aucun nouveau rapport Lighthouse n'a été produit après les corrections ; l'évolution des scores n'est donc pas mesurée.
