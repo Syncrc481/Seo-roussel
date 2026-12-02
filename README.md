@@ -36,4 +36,4 @@ Les styles sont déjà compilés dans `dist/output.css`. Après avoir ajouté un
 
 ## Catalogue
 
-Le catalogue est affiché en JavaScript à partir de `data/bouquets.json`. Les champs `description` et `alt` sont vides : Madame Roussel a donné ses notes dans le champ `notes` de chaque bouquet, les textes restent à rédiger.
+Les 12 bouquets sont présents dans `bouquets.html` pour rester visibles sans JavaScript. Avec JavaScript, `js/catalogue.js` recharge `data/bouquets.json` et active les filtres par occasion. Si une fiche change, mettre à jour le JSON et le contenu initial de `bouquets.html`.
